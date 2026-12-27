@@ -1,6 +1,6 @@
 // Tiene una copia dell'app per aprirla anche con poca rete e mostra le notifiche. I dati di casa non vengono salvati qui.
-const CACHE = 'casa-v1';
-const FILE = ['./', 'config.js', 'backend.js', 'vendor/supabase.js', 'manifest.webmanifest', 'icons/icon-192.png'];
+const CACHE = 'casa-v2';
+const FILE = ['./', 'config.js', 'backend.js', 'vendor/supabase.js', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/figtree.woff2', 'fonts/gabarito.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('casa-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
