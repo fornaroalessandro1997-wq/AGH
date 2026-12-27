@@ -129,7 +129,7 @@ window.Casa = (() => {
     if (await Notification.requestPermission() !== 'granted') return 'Le notifiche sono bloccate. Consentile nelle impostazioni del telefono, poi riprova.';
     const { data, error } = await sb.from('push_pubblica').select('chiave').maybeSingle();
     if (error) return 'Non riesco a leggere le impostazioni. Riprova tra poco.';
-    if (!data) return 'Le notifiche non sono ancora pronte: avvia una volta “Avviso serale” dalla scheda Actions su GitHub.';
+    if (!data) return 'Le notifiche non sono ancora pronte. Riprova tra poco.';
     const reg = await navigator.serviceWorker.ready, chiave = b64(data.chiave);
     let s = await reg.pushManager.getSubscription();
     if (s && String(new Uint8Array(s.options.applicationServerKey || [])) !== String(chiave)) { await s.unsubscribe(); s = null; }
@@ -139,6 +139,11 @@ window.Casa = (() => {
     await reg.showNotification('Casa nostra', { body: 'Notifiche attive. Ti avviso la sera prima.', icon: 'icons/icon-192.png' });
     return 'Notifiche attive su questo telefono';
   }
+  async function provaNotifiche() {
+    const { data, error } = await sb.functions.invoke('avviso', { body: {} });
+    if (error) return 'Prova non riuscita. Riprova tra poco.';
+    return data.mandati ? 'Prova mandata: arriva tra pochi secondi' : 'Nessun telefono raggiunto. Spegni e riattiva le notifiche.';
+  }
   async function spegniNotifiche() {
     const reg = await navigator.serviceWorker?.getRegistration(), s = await reg?.pushManager.getSubscription();
     if (s) { await sb.from('push_subs').delete().eq('endpoint', s.endpoint); await s.unsubscribe(); }
@@ -146,7 +151,7 @@ window.Casa = (() => {
   }
 
   return {
-    sb, db, assets, apri, attivaNotifiche, spegniNotifiche, statoNotifiche,
+    sb, db, assets, apri, attivaNotifiche, provaNotifiche, spegniNotifiche, statoNotifiche,
     fileUrl: id => url[id] || '',
     async esci() { try { await spegniNotifiche(); } catch {} await sb.auth.signOut(); location.reload(); }
   };

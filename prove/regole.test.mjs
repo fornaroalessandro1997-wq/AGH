@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ritiri, cade, avviso, piuMesi } from './regole.mjs';
+import { ritiri, cade, avviso, piuMesi } from '../supabase/functions/avviso/regole.js';
 import { readFileSync } from 'node:fs';
 const dati = {};
 for (const [, c, i, j] of readFileSync(new URL('../supabase/setup.sql', import.meta.url), 'utf8').matchAll(/\('(bins|giri)','([^']+)','(\{[^']*\})'\)/g)) (dati[c] ??= {})[i] = JSON.parse(j);

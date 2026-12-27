@@ -1,7 +1,0 @@
-{
-  "name": "casa-notifiche",
-  "private": true,
-  "type": "module",
-  "scripts": { "test": "node --test", "invia": "node invia.mjs" },
-  "dependencies": { "@supabase/supabase-js": "2.120.1", "web-push": "3.6.7" }
-}
